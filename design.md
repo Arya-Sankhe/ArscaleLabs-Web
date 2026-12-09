@@ -1,10 +1,11 @@
 # Arcscale Labs — Design System (v3)
 
-> An engineer's notebook under open sky. Paper-white canvas, near-black ink, hairline rules and mono stamps, with one soft blue sky band at the top and one blue accent for the instruments.
+> An engineer's notebook under open sky. Paper-white canvas, near-black ink, hairline rules and mono stamps, one soft blue sky band at the top, and data moving through it as streams of light.
 
 **Brand:** Arcscale Labs
-**Tagline:** Building systems of the Future, Today
-**Audience:** Enterprise buyers looking for a custom AI partner; students and parents for Klui
+**Tagline:** Data at the speed of light.
+**Story and content:** see [direction.md](direction.md). This file covers visuals only.
+**Audience:** Owners, plant managers and operations, finance and sales leaders at mid-to-large manufacturers
 **Theme:** Light, light mode only
 **Density:** Compact type, generous space between sections
 **Base unit:** 4px
@@ -14,15 +15,17 @@ This file is the single source of truth for v3. It replaces the dark "instrument
 - **Engineering monochrome** (Vercel-style): near-black ink on paper white, hairline ring borders, Geist Sans and Geist Mono, mono uppercase eyebrows, terminal panels as product proof, and no decorative colour.
 - **Clinical sky** (Letters-style): a full-bleed sky gradient hero, near-black pill CTAs, generously padded rounded cards, very soft blue-tinted elevation, centered section intros, and one blue accent kept for icons and micro-graphics.
 
-The idea: the v2 site lived in space. v3 comes down into daylight. The sky band at the top is the only atmospheric moment, and everything below it is precise paper and ink.
+The idea: v3 is daylight. The sky band at the top is the one atmospheric moment, and everything below it is precise paper and ink. Through all of it, **data moves as light**: thin, fast streams with white-hot cores and blue glow that converge into one system. That single motif carries "Data at the speed of light", in the Three.js scenes and in the 2D UI alike.
+
+v3 is built from scratch. No v2 code, scenes or animation is reused.
 
 ---
 
 ## Intent
 
-Arcscale builds AI systems that run in production for enterprises, plus Klui for students. The site should feel calm, exact and trustworthy, like a well-made instrument on a clean desk. Quality shows up as restraint: the monochrome does the work, and blue appears only where something is measured, live or confirmed.
+Arcscale streams a company's scattered data (ERP, spreadsheets, shop floor, CRM and more) into one system where it can be searched, queried by AI and analysed as a whole. The site should feel calm, exact and fast, like a well-made instrument on a clean desk with light running through it. Quality shows up as restraint: the monochrome does the work, and blue and light appear only where data is moving, live or confirmed.
 
-The system does not shout. Headlines are weight 500, never bold. Structure comes from 1px hairlines. Depth is a ring plus a very soft, wide, blue-tinted shadow, and never a hard drop shadow. Product proof (sensor traces, agent logs, CRM scores, Klui screens) appears as small UI mockups inside cards, not as photography.
+The system does not shout. Headlines are weight 500, never bold. Structure comes from 1px hairlines. Depth is a ring plus a very soft, wide, blue-tinted shadow, and never a hard drop shadow. Product proof (source fragments, unified tables, query answers, insight chains) appears as small UI mockups and as clay-white 3D scenes, never as photography.
 
 ---
 
@@ -51,6 +54,7 @@ The field is **paper**. Hierarchy is **ink and grey**. The accent is **sky blue*
 | Ink and grey | All type, hairlines, filled CTAs and icons on neutral UI. |
 | Sky | The hero band only: a vertical wash that fades into the paper canvas. |
 | Signal blue | Icons, live dots, waveforms, chart strokes, ✓ checks, and at most one emphasised word or number in a large heading. |
+| Light | Data streams and particles: a White/Photon core with a Signal Glow halo. This is the only place glow is allowed. |
 
 If a colour is not in the token table, it is out.
 
@@ -84,6 +88,8 @@ If a colour is not in the token table, it is out.
 | Sky Deep | `#5b82ad` | `--color-sky-deep` | Top stop of the hero gradient |
 | Sky Mid | `#8fb3d4` | `--color-sky-mid` | Middle stop of the hero gradient |
 | Sky Pale | `#d3e3f1` | `--color-sky-pale` | Low stop of the hero gradient |
+| Photon | `#ffffff` | `--color-photon` | Core of a light stream or particle. On the sky band, streams are mostly Photon |
+| Signal Glow | `#7fc6ec` | `--color-signal-glow` | Halo and trail of light streams, the glow around the core lattice. Only in streams, particles and 3D emissives, never on UI |
 
 **Sky gradient:** `linear-gradient(180deg, #5b82ad 0%, #8fb3d4 48%, #d3e3f1 78%, #fafafa 100%)` · `--gradient-sky`
 
@@ -175,7 +181,7 @@ Depth comes from the Paper → White value step plus a hairline ring. Feature ca
 |------|------|------|------|
 | Ring | `0 0 0 1px rgba(0,0,0,0.08)` | `--shadow-ring` | Every card, input and panel: the default border |
 | Hairline | `0 0 0 1px #ebebeb` | `--shadow-hairline` | Ghost buttons, chips, quiet dividers |
-| Atmos | `0 0 0 1px rgba(0,0,0,0.06), 0 17px 37px rgba(16,55,132,0.03), 0 67px 67px rgba(16,55,132,0.03), 0 150px 90px rgba(16,55,132,0.02)` | `--shadow-atmos` | Feature cards, the hero showcase, the Klui panel |
+| Atmos | `0 0 0 1px rgba(0,0,0,0.06), 0 17px 37px rgba(16,55,132,0.03), 0 67px 67px rgba(16,55,132,0.03), 0 150px 90px rgba(16,55,132,0.02)` | `--shadow-atmos` | Feature cards, query bar, answer cards, the hero laptop's 2D fallback |
 | Press | `0 1px 2px rgba(36,36,40,0.10), 0 3px 3px rgba(36,36,40,0.09), 0 6px 4px rgba(36,36,40,0.05), 0 11px 4px rgba(36,36,40,0.01)` | `--shadow-press` | The filled Ink pill only |
 | Signal | `0 1px 1px rgba(23,107,197,0.08), 0 3px 3px rgba(23,107,197,0.07)` | `--shadow-signal` | Small blue elements (live dot, play button) |
 
@@ -203,18 +209,18 @@ There are no grey section bands and no dark sections. Rest between sections is e
 
 - 64px tall and sticky. Over the hero it is transparent with **white** wordmark and links. Once scrolled past the hero it becomes `rgba(250,250,250,0.8)` with `backdrop-filter: blur(20px)` and Ink text, with a Hairline bottom border appearing only in the scrolled state. Transition 200ms.
 - Left: the Arcscale wordmark plus `LABS` (Carbon, or white over the sky).
-- Centre: `Klui`, `Enterprise`, `Track record`, `Contact`. Geist 14px/500, 24px gaps. Hover: underline at 2px offset.
-- Right: one filled pill `Get in touch`. Over the sky it is a white pill with Ink text, and when scrolled an Ink pill with white text.
+- Centre: `How it works`, `Ask anything`, `Connectors`, `On-premise`, `Contact`. Geist 14px/500, 24px gaps. Hover: underline at 2px offset.
+- Right: one filled pill `Book a walkthrough`. Over the sky it is a white pill with Ink text, and when scrolled an Ink pill with white text.
 - Mobile: wordmark plus a 40px round icon button that opens a full-width white sheet with links at 20px.
 
 ### Hero
 
-- Full-bleed sky gradient, about 88vh, with content centred in the column.
-- Optional mono eyebrow in white at 80% opacity, for example `AI SYSTEMS · UAE`.
-- Tagline at `display`, white, centred, two lines: **Building systems / of the Future, Today.**
-- Subtext at body-lg, white, max-width 520px, centred.
-- CTAs: white filled pill (`Explore our work`) plus a ghost pill with a white 1px ring (`Get in touch`).
-- A **hero showcase** card (White, `--radius-panel`, `--shadow-atmos`) sits centred below the CTAs and overlaps the bottom of the sky band, so it bridges sky and paper. Inside it is a small composed product mockup, such as a sensor trace plus agent log. No photography and no 3D.
+- Full-bleed sky gradient with content centred in the column. It is a pinned, scroll-driven stage (see **3D and light**).
+- Mono eyebrow in white at 80% opacity: `ONE SYSTEM FOR ALL YOUR DATA`.
+- Tagline at `display`, white, centred: **Data at the speed of light.**
+- Subtext at body-lg, white, max-width 560px, centred.
+- CTAs: white filled pill (`Book a data walkthrough`) plus a ghost pill with a white 1px ring (`See how it works`).
+- Below the copy, the **3D laptop scene** fills the lower part of the band and overlaps into paper. A clay-white laptop is surrounded by floating source tiles, and light streams flow from each tile into its screen. The screen shows the product UI assembling: fragments, then a unified table, then a query, then an answer.
 
 ### Filled pill (primary action)
 
@@ -241,48 +247,70 @@ Pill, White fill, `--shadow-hairline`, 4–6px × 12px padding. 14px Signal Blue
 
 ### Section intro
 
-Centred stack with max-width 720px: eyebrow, then `heading` or `heading-lg` in Ink, then an optional 18px Charcoal line. One word or number may be Signal Blue when the heading is 28px or more, for example "Three systems. Built to run in **production**."
+Centred stack with max-width 720px: eyebrow, then `heading` or `heading-lg` in Ink, then an optional 18px Charcoal line. One word or number may be Signal Blue when the heading is 28px or more, for example "Ask your whole **company** a question."
 
 ### Feature card
 
 - White, `--radius-card`, `--shadow-atmos`, 40–48px padding.
 - Top: chip with a blue icon. Then `heading-sm` in Ink, then 16px body in Charcoal.
 - Bottom: a nested product mockup (Mist well or White panel, `--radius-md`, `--shadow-ring`) as evidence of the system.
-- Grid: 3-up for the three enterprise systems on desktop, 2-up on tablet, 1-up on mobile. Content is left-aligned inside cards even though the section intro is centred.
+- Grid: 3-up for the insight cards on desktop, 2-up on tablet, 1-up on mobile. Content is left-aligned inside cards even though the section intro is centred.
 
 ### Spec list (inside cards)
 
-Rows of key and value separated by Hairline rules. Keys are Mono 11px uppercase Stone (`READS`, `DELIVERS`, `OUTCOME`) and values are 14px Charcoal. Use it for the "Reads / Delivers / Outcome" breakdown.
+Rows of key and value separated by Hairline rules. Keys are Mono 11px uppercase Stone (`SOURCES`, `UPDATED`, `ROWS`) and values are 14px Charcoal. Use it for metadata on answer and insight cards.
 
 ### Trace panel (terminal)
 
-The product demo for agentic workflows. White or Mist, `--radius-md`, `--shadow-ring`, 16px padding, Geist Mono 12–13px Ink.
-- Prompt lines start with `›` in Ink.
+Shows how an answer was built (which sources were read and joined). White or Mist, `--radius-md`, `--shadow-ring`, 16px padding, Geist Mono 12–13px Ink.
+- Prompt lines start with `›` in Ink (`› reading ERP.orders`).
 - Completed steps start with `✓` in Signal Blue.
 - Timestamps and durations are right-aligned in Graphite.
 - An optional header bar holds three 8px Rule dots and a mono filename.
 
-### Signal mockups
+### Source tile
 
-Small, honest UI fragments that each show one system:
-- **Machine intelligence:** a sensor waveform in Signal Blue on White with a Graphite baseline grid, and an anomaly window highlighted in Sky Tint with a mono label.
-- **AI-native CRM:** account rows with an intent score bar in Signal Blue and a "next best move" line in Charcoal.
-- **Agentic workflows:** the trace panel.
-- **Klui:** a flashcard or quiz card with a 12px radius and a blue ✓ on the correct answer.
+The unit that represents one data source, in 2D and 3D alike. It is a White rounded block (`--radius-md`, `--shadow-ring`, or a 3D rounded box with the same proportions) with a 20px Signal Blue line icon, a Mono 11px uppercase Ink label (`ERP`, `CRM`, `SHOP FLOOR`, `EXCEL`, `LOGBOOKS`, `DOCS`) and an optional 6px live dot. Each source has a fixed icon, and the same icon is used everywhere on the site.
 
-Stroke 1.5px. Blue is the only colour.
+### Source fragment card
+
+Used in the problem section. Each card is a small, realistic slice of one source: an Excel grid with a filename tab, an ERP order line, a machine downtime log, a CRM deal card or an email with an attachment. White, `--radius-md`, `--shadow-ring`, slightly rotated (±2–4°). Connectors between fragments are **dashed Rule lines that never meet**, which is the visual for "disconnected".
+
+### Light stream (2D)
+
+The 2D form of the motif for SVG and CSS sections. A 1.5px path with a moving dash of Signal Blue, whose head is a 4px Photon dot with a Signal Glow halo of 8–12px blur. Streams always flow **toward** the unified system, never away from it and never in loops. On paper they are Signal Blue, and on the sky band they are Photon.
+
+### Unified table
+
+The "after" state: one clean table whose rows carry small source chips showing where each field came from. White, `--radius-md`, Mono 12px headers in Stone, 14px cells in Ink, Hairline row rules. Joined values may get a Sky Tint highlight.
+
+### Query bar
+
+A pill-shaped White input (`--radius-pill`, `--shadow-atmos`), 56px tall, with a Signal Blue sparkle or search icon on the left, the typed question in 16–18px Ink, a blinking 1.5px Ink caret, and an Ink round submit button on the right.
+
+### Answer card
+
+The response to a query. White, `--radius-card`, `--shadow-atmos`, 24–32px padding. It has a one-sentence answer in 18px Ink, a small chart (Signal Blue line or bars on a Hairline grid), a row of source chips (`ERP · SHOP FLOOR · CRM`) and an optional collapsible trace panel.
+
+### Insight chain
+
+The argument for unifying data. A horizontal chain of source chips linked by a drawn 1.5px Signal Blue line with arrow heads (`SHOP FLOOR → ERP → CRM`), followed by the insight sentence in 16px Ink and a recommended action in a Mono 11px uppercase `ACTION` label with Charcoal text. The chain draws left to right on reveal.
+
+### Speed comparison
+
+Two rows. "Today" is a stepped row of Mist chips (`Export → Clean → Merge → Email → Wait`) above a long Graphite bar. "With Arcscale" is `Ask → Answer` above a short Signal Blue bar with a Photon head. Labels are in Mono.
+
+### Connector tile
+
+Grid cell: White, `--radius-md`, `--shadow-ring`, 24px padding, line icon and Mono category label. On hover the ring turns Rule and a short light stream pulses from the tile toward the central Arcscale tile. Name only products we actually support (see direction.md).
 
 ### Inverted card
 
-Ink `#171717` fill, white heading, `#a8a8a8` body, `--radius-card`, 40–48px padding. Use it **once per page** as punctuation, for example the "Custom systems: if you can describe it, we can build it" block. Its CTA is a White pill.
-
-### Track record list
-
-A single White card containing a ledger. Each row has a status chip, the project name in 16px/500 Ink, and a one-line description in Charcoal, with Hairline rules between rows. On desktop the columns are status · name · description; on mobile they stack.
+Ink `#171717` fill, white heading, `#a8a8a8` body, `--radius-card`, 40–48px padding. Use it **once per page** as punctuation, for the on-premise section ("Your data never leaves your building"). Its CTA is a White pill.
 
 ### Stats
 
-Value in Geist 28–44px/500 Ink with tight tracking, and the label in Mono 11px uppercase Stone below. Example: `10K+` / `MESSAGES IN BETA`.
+Value in Geist 28–44px/500 Ink with tight tracking, and the label in Mono 11px uppercase Stone below. Only use real numbers (see direction.md).
 
 ### Inputs (contact)
 
@@ -296,24 +324,60 @@ Paper, 1px Hairline on top, 80px vertical padding. Left: wordmark plus tagline i
 
 ## Page rhythm (homepage)
 
-1. **Sky.** Nav over the hero gradient, centred tagline, two pills, and the showcase card overlapping into paper.
-2. **Enterprise.** Centred intro, then three feature cards (machine intelligence, AI-native CRM, agentic workflows), each with its signal mockup and spec list.
-3. **Track record.** Ledger card with status chips.
-4. **Klui.** Two-column split: copy, features list with blue ✓ marks, stats and a `Visit klui.ai ↗` pill on the left; the Klui mockup in an Atmos card on the right.
-5. **Custom systems.** The one inverted Ink card.
-6. **Contact.** Centred intro, email links, filled pill.
-7. **Footer.**
+Section order and copy are in [direction.md](direction.md) §5. Visually:
 
-Sections are separated by 96–120px of paper, with no dividers or background changes.
+1. **Hero (sky, 3D pinned).** Laptop, source tiles and light streams.
+2. **Problem (paper).** Scattered source fragment cards with broken dashed connectors.
+3. **How it works (paper, 3D pinned).** Connect → Unify → Ask → Act around the core lattice.
+4. **Ask anything (paper).** Query bar, answer card and trace panel.
+5. **Insights (paper).** Three feature cards, each with an insight chain.
+6. **Speed (paper).** Speed comparison.
+7. **Connectors (paper).** Connector tile grid.
+8. **On-premise (the one inverted card).** Full width.
+9. **Contact, then footer.**
+
+Sections are separated by 96–120px of paper, with no dividers or background changes. Pinned 3D sections get their own scroll length, and their copy panels follow the same type and card rules as everything else.
 
 ---
 
 ## Iconography and imagery
 
-- Line icons only: 1.5px stroke, 16–24px, round caps. Signal Blue on cards and chips, Ink in nav and buttons. Never filled and never multicolour.
-- Imagery is product UI: mockups, traces, waveforms, cards. No photography, no 3D renders and no stock art.
-- The sky gradient is the only atmospheric image on the site.
+- Line icons only: 1.5px stroke, 16–24px, round caps. Signal Blue on cards and chips, Ink in nav and buttons. Never filled and never multicolour. One fixed icon per data source, used site-wide.
+- Imagery is product UI and clay-white 3D: mockups, tables, answer cards and the Three.js scenes. No photography and no stock art.
+- The sky gradient is the only atmospheric background on the site. Light streams are the only glow.
 - The Arcscale wordmark is the only brand ornament. It is pure Carbon (white on the sky), with no outline or effect.
+
+---
+
+## 3D and light (Three.js)
+
+The 3D scenes look like **a clay model on a bright day with light running through it**. They match the paper, ink and blue system. They are not a dark sci-fi render.
+
+### Look
+
+- **Materials:** objects (laptop, source tiles, the core's frame) are matte clay-white (`#f6f7f9` base, roughness 0.85–0.95, no metalness). Edges get a faint Ink outline or a rim of 0.06–0.1 opacity so forms read against white. No chrome, glass or reflective floors.
+- **Lighting:** a soft key light from the upper left, a hemisphere fill tinted sky-to-paper (`#d3e3f1` → `#fafafa`) and soft contact shadows under objects (a blurred shadow plane at 0.08–0.12 opacity). The scene sits on the page background, with no visible floor or horizon line.
+- **Light streams:** particles flowing along smooth curves, with a Photon core and Signal Glow halo via additive blending and a soft bloom only on stream layers. Streams thicken and brighten as they near their destination. Speed should feel fast but readable: a particle crosses a stream in 1.2–2s.
+- **Colour:** only clay white, Ink lines, Photon, Signal Blue and Signal Glow. No other hue in any scene.
+- **Type in 3D:** labels on source tiles and screen UI are rendered from real Geist / Geist Mono (SDF text or canvas textures) at crisp resolution, never as blurry bitmaps.
+- **Camera:** a slow, eased dolly or orbit tied to scroll, with no snap cuts, at a field of view of 30–40° for a calm, product-shot feel. Subtle pointer parallax of 2° or less on desktop only.
+
+### Scene objects
+
+| Object | Form |
+|------|------|
+| **Laptop** | Clay-white, open at about 110° in three-quarter view. The screen is a live texture of the product UI in the design-system style (white UI, Ink type, blue accents), so it reads as the real product. |
+| **Source tiles** | 3D versions of the Source tile component, floating with a gentle bob of 4–8px over about 4s, each with its icon and Mono label. |
+| **Light streams** | Curved paths from each tile to the target (the laptop screen or the core), built from GPU particles. |
+| **The core** | A crystalline lattice of points in an ordered grid, with clay-white points and Signal Blue at joins. Incoming particles settle into slots, link lines (1px Signal Blue) draw between matched records, and a query beam makes the relevant points flare. |
+| **Insight cards** | Flat White cards (the Answer and Insight components as textures) that rise out of the core and turn toward the camera. |
+
+### Rules
+
+- One WebGL canvas for the whole page, with scenes as states on one scroll timeline.
+- Every pinned scene has a DOM copy panel. Text is never rendered only in WebGL, so it stays accessible, selectable and indexable.
+- Reduced motion or no WebGL means a static poster or SVG of each scene's final state, with the same layout.
+- Performance comes first: a pixel-ratio cap, instancing or shader-driven particles, a paused render loop when off-screen, and a mobile tier with fewer particles and a shorter pin.
 
 ---
 
@@ -321,9 +385,12 @@ Sections are separated by 96–120px of paper, with no dividers or background ch
 
 Calm and precise.
 
+Data moves **fast and directionally**. Everything else moves **calmly**. That contrast is how "speed of light" reads.
+
 - Reveal on scroll: fade plus 12px rise, 500–700ms, `cubic-bezier(0.16, 1, 0.3, 1)`, staggered 60ms, once per element.
-- Hero showcase: rises 24px on load, 900ms.
-- Mockups can feel live: the waveform draws in once, trace lines type in one at a time (40ms per line), and the intent bar fills. Each plays once when it comes into view, never on a loop.
+- Pinned 3D scenes are scrubbed by scroll position, smoothed so they follow the scroll without lag of more than about 100ms. Text panels cross-fade between beats.
+- Light streams are the one continuous motion. They flow constantly while in view, always toward the unified system, at a slow idle speed that ramps up with scroll progress.
+- Mockups feel live, playing once when they come into view: queries type at about 35ms per character, trace lines appear one at a time (40ms per line), charts draw, insight chains draw left to right, and fragments snap into the unified table.
 - Hover: 150ms colour and underline changes. Arrows nudge 2px. No scale or glow.
 - Nav background transition: 200ms.
 - With `prefers-reduced-motion`, everything shows in its final state immediately.
@@ -339,6 +406,8 @@ Calm and precise.
 - Keep blue small: icons, dots, waveforms, ✓ marks and one word per heading at most.
 - Centre the hero and section intros. Left-align content inside cards.
 - Show the product inside cards as small, specific mockups.
+- Make every light stream flow toward the unified system. Convergence is the story.
+- Keep 3D scenes clay-white on light backgrounds, with light streams as the only glow.
 
 ## Don't
 
@@ -350,16 +419,19 @@ Calm and precise.
 - Don't use square buttons or fully round cards.
 - Don't use Geist Mono for headings or paragraphs, or Geist Sans for labels and code.
 - Don't introduce other accent colours, gradients, glass effects or stock imagery.
+- Don't make the 3D dark, metallic or neon. Don't add glow to anything that isn't a data stream.
+- Don't put copy only inside WebGL.
 
 ---
 
 ## Agent implementation notes
 
-1. Put tokens first in `src/styles.css` as the custom properties below. Don't add unused colours "for later".
-2. Load Geist and Geist Mono from Google Fonts and remove IBM Plex Mono and Instrument Serif.
-3. The v2 Three.js/WebGL scenes (starfield, forge, ASCII) do not fit v3. Replace them with lightweight SVG/CSS mockups unless one is deliberately reworked into a light-theme signal mockup.
-4. The copy and content from v2 (enterprise systems, track record, Klui, contact emails) carry over, and only the visual system changes.
-5. If a choice isn't covered here, prefer less colour, more space and a hairline.
+1. **Start from scratch.** Delete the v2 `src/`, `index.html` and styles. Don't port, refactor or copy any v2 code or animation. Keep only the brand assets (wordmark, favicons, `public/` icons, `signature/`, `profile/`).
+2. Put tokens first, as the custom properties below. Don't add unused colours "for later".
+3. Load Geist and Geist Mono from Google Fonts.
+4. All content comes from [direction.md](direction.md). None of the v2 copy (Klui, enterprise systems, track record) carries over.
+5. Three.js stays and is central: build the hero and How-it-works scenes new, following **3D and light**.
+6. If a choice isn't covered here, prefer less colour, more space and a hairline.
 
 ### CSS custom properties
 
@@ -386,6 +458,9 @@ Calm and precise.
   --color-sky-mid: #8fb3d4;
   --color-sky-pale: #d3e3f1;
   --gradient-sky: linear-gradient(180deg, #5b82ad 0%, #8fb3d4 48%, #d3e3f1 78%, #fafafa 100%);
+  --color-photon: #ffffff;
+  --color-signal-glow: #7fc6ec;
+  --color-clay: #f6f7f9; /* 3D material base */
 
   /* Type */
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
